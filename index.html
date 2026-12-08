@@ -1,0 +1,1353 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>THE KOON HOUSE — Homegrown Premium Mushroom</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Playfair Display (Editorial Serif) & Plus Jakarta Sans (Clean Rounded Sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            parchment: '#FBF8F3',
+            clay: '#F2ECE1',
+            clayDark: '#E5DCCB',
+            espresso: '#231812',
+            espressoLight: '#4A372B',
+            capBrown: '#8C6239',
+            woodAmber: '#A6754B',
+            sage: '#4A6B4C',
+            sageLight: '#E8EFE8',
+            warmWhite: '#FFFDF9',
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+          },
+          boxShadow: {
+            'warm': '0 12px 32px -8px rgba(35, 24, 18, 0.08)',
+            'warm-lg': '0 20px 45px -12px rgba(35, 24, 18, 0.14)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Subtle organic paper grain & gentle float animation for the mascot emblem */
+    body {
+      background-color: #FBF8F3;
+      color: #231812;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    .font-editorial {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+
+    @keyframes gentleWave {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+
+    .animate-mascot {
+      animation: gentleWave 4.5s ease-in-out infinite;
+    }
+
+    /* Custom scrollbar for cart drawer */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F2ECE1;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #A6754B;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="bg-parchment text-espresso antialiased selection:bg-capBrown selection:text-warmWhite">
+
+  <!-- ==================== 1. STICKY NAVIGATION BAR ==================== -->
+  <header class="sticky top-0 z-40 bg-parchment/95 backdrop-blur-md border-b border-clayDark/70 transition-all">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Brand Logo & Title -->
+        <a href="#" class="flex items-center gap-3 group focus:outline-none">
+          <!-- Mini Custom SVG Emblem matching koonhouse.jpg -->
+          <div class="w-12 h-12 rounded-full bg-warmWhite border-2 border-espresso/80 flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform overflow-hidden p-1">
+            <svg viewBox="0 0 120 120" class="w-full h-full" aria-hidden="true">
+              <!-- Outer thin circle -->
+              <circle cx="60" cy="60" r="54" fill="none" stroke="#231812" stroke-width="2.5" />
+              <!-- Cozy Mud Hut -->
+              <path d="M24 54 L60 22 L96 54 L90 58 L90 96 L30 96 L30 58 Z" fill="#B58E63" stroke="#231812" stroke-width="2.8" stroke-linejoin="round" />
+              <!-- Hut Roof Eaves -->
+              <path d="M20 55 Q60 18 100 55 Q95 61 89 56 L60 30 L31 56 Q25 61 20 55 Z" fill="#9E7449" stroke="#231812" stroke-width="2.6" stroke-linejoin="round" />
+              <!-- Dark Doorway -->
+              <rect x="46" y="54" width="28" height="42" fill="#2A1C14" stroke="#231812" stroke-width="2.2" />
+              <!-- Open Wooden Door on Left -->
+              <polygon points="34,51 46,54 46,96 34,99" fill="#C49666" stroke="#231812" stroke-width="2.2" stroke-linejoin="round" />
+              <!-- Cute Spotted Mushroom Mascot -->
+              <!-- Stem Body -->
+              <path d="M51 74 C51 68, 69 68, 69 74 L70 88 C70 92, 50 92, 50 88 Z" fill="#FFFDF9" stroke="#231812" stroke-width="2.2" />
+              <!-- Waving Arms -->
+              <path d="M50 78 Q42 74 43 79 Q45 83 50 82" fill="#FFFDF9" stroke="#231812" stroke-width="2" stroke-linecap="round" />
+              <path d="M70 78 Q78 74 77 79 Q75 83 70 82" fill="#FFFDF9" stroke="#231812" stroke-width="2" stroke-linecap="round" />
+              <!-- Mushroom Cap -->
+              <path d="M43 72 C43 58, 77 58, 77 72 C77 76, 43 76, 43 72 Z" fill="#8C6239" stroke="#231812" stroke-width="2.3" />
+              <!-- Cap White Spots -->
+              <circle cx="53" cy="65" r="2.2" fill="#FFFDF9" />
+              <circle cx="62" cy="63" r="2.6" fill="#FFFDF9" />
+              <circle cx="69" cy="67" r="1.9" fill="#FFFDF9" />
+              <!-- Happy Face -->
+              <circle cx="56" cy="79" r="1.6" fill="#231812" />
+              <circle cx="64" cy="79" r="1.6" fill="#231812" />
+              <path d="M58 83 Q60 86 62 83" fill="none" stroke="#231812" stroke-width="1.8" stroke-linecap="round" />
+            </svg>
+          </div>
+          <div>
+            <span class="block font-editorial font-bold text-lg sm:text-xl tracking-wide text-espresso leading-none">THE KOON HOUSE</span>
+            <span class="block text-[11px] sm:text-xs font-medium text-capBrown tracking-wider mt-0.5">Homegrown Premium Mushroom</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden lg:flex items-center gap-8 text-sm font-medium text-espressoLight">
+          <a href="#varieties" class="hover:text-capBrown transition-colors">Our Varieties</a>
+          <a href="#how-we-grow" class="hover:text-capBrown transition-colors">How We Grow</a>
+          <a href="#farm-to-kitchen" class="hover:text-capBrown transition-colors">Farm-to-Kitchen</a>
+          <a href="#recipes-care" class="hover:text-capBrown transition-colors">Recipes &amp; Care</a>
+          <a href="#wholesale" class="hover:text-capBrown transition-colors">Wholesale</a>
+        </nav>
+
+        <!-- Right CTA + Cart Trigger + Mobile Menu Button -->
+        <div class="flex items-center gap-2.5 sm:gap-3">
+          <button
+            onclick="toggleCartDrawer(true)"
+            class="relative inline-flex items-center gap-2 bg-espresso hover:bg-capBrown text-warmWhite px-4 py-2.5 sm:px-5 sm:py-2.5 rounded-full text-xs sm:text-sm font-semibold shadow-warm transition-all active:scale-95 cursor-pointer"
+            aria-label="Open Fresh Harvest Cart"
+          >
+            <svg class="w-4 h-4 text-clay" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+            </svg>
+            <span class="hidden sm:inline">Order Fresh Harvest</span>
+            <span class="sm:hidden">Basket</span>
+            <span id="nav-cart-badge" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 text-xs font-bold bg-sage text-warmWhite rounded-full">
+              2
+            </span>
+          </button>
+
+          <!-- Mobile Hamburger -->
+          <button
+            id="mobile-menu-btn"
+            onclick="toggleMobileMenu()"
+            class="lg:hidden p-2.5 rounded-xl bg-clay text-espresso hover:bg-clayDark transition-colors"
+            aria-label="Toggle Menu"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Drawer Menu -->
+      <div id="mobile-menu" class="hidden lg:hidden pb-4 pt-2 border-t border-clayDark/60 space-y-1">
+        <a href="#varieties" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl text-sm font-medium text-espresso hover:bg-clay">Our Varieties</a>
+        <a href="#how-we-grow" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl text-sm font-medium text-espresso hover:bg-clay">How We Grow</a>
+        <a href="#farm-to-kitchen" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl text-sm font-medium text-espresso hover:bg-clay">Farm-to-Kitchen</a>
+        <a href="#recipes-care" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl text-sm font-medium text-espresso hover:bg-clay">Recipes &amp; Care</a>
+        <a href="#wholesale" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl text-sm font-medium text-espresso hover:bg-clay">Wholesale</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== 2. HERO SECTION ==================== -->
+  <section class="relative overflow-hidden pt-8 pb-16 sm:pt-12 sm:pb-24 lg:pt-16 lg:pb-28">
+    <!-- Decorative subtle warm blobs -->
+    <div class="pointer-events-none absolute -top-24 -right-24 w-96 h-96 rounded-full bg-clay/80 blur-3xl opacity-70"></div>
+    <div class="pointer-events-none absolute bottom-0 -left-24 w-80 h-80 rounded-full bg-sageLight/60 blur-3xl opacity-70"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        
+        <!-- Left Content Column -->
+        <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+          <!-- Organic Pill Tagline -->
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-clay border border-woodAmber/30 text-capBrown text-xs sm:text-sm font-semibold tracking-wide">
+            <span class="w-2 h-2 rounded-full bg-sage animate-pulse"></span>
+            <span>Homegrown Premium Mushroom • Small-Batch Koon Farm</span>
+          </div>
+
+          <!-- Bold Editorial Headline -->
+          <h1 class="font-editorial font-bold text-4xl sm:text-5xl lg:text-[3.5rem] text-espresso leading-[1.12] tracking-tight">
+            Freshly Harvested From Our <span class="text-capBrown italic">Cozy House</span> to Your Kitchen
+          </h1>
+
+          <!-- Subheadline -->
+          <p class="text-base sm:text-lg text-espressoLight max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+            Discover 100% organic, pesticide-free gourmet <strong class="font-semibold text-espresso">Koon</strong> (locally cultivated mushrooms) grown with pure spring mist, clean agricultural substrates, and daily care—hand-picked at dawn for unmatched umami and tenderness.
+          </p>
+
+          <!-- Primary & Secondary CTAs -->
+          <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+            <a href="#varieties" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-capBrown hover:bg-espresso text-warmWhite font-semibold px-7 py-4 rounded-full shadow-warm transition-all text-sm sm:text-base">
+              <span>Shop Today’s Harvest</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+              </svg>
+            </a>
+            <a href="#how-we-grow" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-clay hover:bg-clayDark text-espresso font-semibold px-7 py-4 rounded-full border border-woodAmber/30 transition-all text-sm sm:text-base">
+              <span>Explore Our Craft</span>
+            </a>
+          </div>
+
+          <!-- Trust Highlights -->
+          <div class="pt-4 grid grid-cols-3 gap-4 max-w-lg mx-auto lg:mx-0 border-t border-clayDark/70">
+            <div>
+              <p class="font-editorial font-bold text-xl sm:text-2xl text-espresso">100%</p>
+              <p class="text-xs text-espressoLight">Chemical-Free &amp; Organic</p>
+            </div>
+            <div>
+              <p class="font-editorial font-bold text-xl sm:text-2xl text-sage">&lt; 6 Hrs</p>
+              <p class="text-xs text-espressoLight">Harvest to Doorstep</p>
+            </div>
+            <div>
+              <p class="font-editorial font-bold text-xl sm:text-2xl text-capBrown">6+ Types</p>
+              <p class="text-xs text-espressoLight">Gourmet &amp; Local Koon</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Visual Showcase Column: Custom Illustrated Mascot & Hut Emblem + Live Harvest Card -->
+        <div class="lg:col-span-5 flex flex-col items-center">
+          <div class="relative w-full max-w-md bg-warmWhite rounded-[2.25rem] p-6 sm:p-8 border-2 border-clayDark shadow-warm-lg">
+            
+            <!-- Live Harvest Status Pill -->
+            <div class="flex items-center justify-between gap-2 bg-sageLight border border-sage/25 px-3.5 py-2 rounded-full mb-4">
+              <div class="flex items-center gap-2">
+                <span class="relative flex h-2.5 w-2.5">
+                  <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-sage opacity-75"></span>
+                  <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-sage"></span>
+                </span>
+                <span class="text-xs font-semibold text-sage">Harvested This Morning</span>
+              </div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-espresso bg-warmWhite px-2.5 py-0.5 rounded-full border border-clayDark">Limited Batch</span>
+            </div>
+
+            <!-- Detailed Custom SVG Recreation of THE KOON HOUSE Emblem -->
+            <div class="relative mx-auto w-64 h-64 sm:w-72 sm:h-72 flex items-center justify-center">
+              <svg viewBox="0 0 320 320" class="w-full h-full drop-shadow-sm" role="img" aria-label="The Koon House Cozy Hut and Mascot Illustration">
+                <!-- Warm Cream Backdrop Circle -->
+                <circle cx="160" cy="155" r="132" fill="#FBF8F3" />
+                <!-- Outer Circular Frame matching logo -->
+                <path d="M 56 232 A 130 130 0 1 1 264 232" fill="none" stroke="#231812" stroke-width="4" stroke-linecap="round" />
+
+                <!-- Cozy Mud / Clay Hut Structure -->
+                <path d="M68 144 L160 66 L252 144 L240 152 L240 242 Q240 248 232 248 L88 248 Q80 248 80 242 L80 152 Z" fill="#B68F63" stroke="#231812" stroke-width="4.2" stroke-linejoin="round" />
+
+                <!-- Subtle Mud Wall Texture Dots & Pebbles -->
+                <circle cx="96" cy="176" r="2.2" fill="#7D5A37" />
+                <circle cx="104" cy="212" r="3" fill="#7D5A37" />
+                <circle cx="93" cy="228" r="1.8" fill="#7D5A37" />
+                <circle cx="224" cy="168" r="2.5" fill="#7D5A37" />
+                <circle cx="218" cy="205" r="3.2" fill="#7D5A37" />
+                <circle cx="228" cy="230" r="2" fill="#7D5A37" />
+                <path d="M145 96 Q160 88 175 96" fill="none" stroke="#8C6239" stroke-width="3" stroke-linecap="round" />
+
+                <!-- Thick Rustic Roof -->
+                <path d="M56 142 Q160 52 264 142 Q268 152 256 154 L240 144 L160 76 L80 144 L64 154 Q52 152 56 142 Z" fill="#9D7246" stroke="#231812" stroke-width="4.2" stroke-linejoin="round" />
+                <!-- Roof Inner Ridge -->
+                <path d="M76 138 L160 68 L244 138" fill="none" stroke="#C79B6B" stroke-width="3.5" stroke-linecap="round" />
+
+                <!-- Doorframe & Dark Cozy Interior -->
+                <rect x="122" y="138" width="76" height="110" rx="2" fill="#2A1B12" stroke="#231812" stroke-width="3.8" />
+                <rect x="116" y="132" width="88" height="8" rx="2" fill="#A6754B" stroke="#231812" stroke-width="3.2" />
+
+                <!-- Wooden Threshold Step -->
+                <rect x="114" y="244" width="92" height="10" rx="3" fill="#C49666" stroke="#231812" stroke-width="3.5" />
+
+                <!-- Open Wooden Door Swung Out to the Left -->
+                <g>
+                  <polygon points="94,132 122,138 122,248 94,254" fill="#C29362" stroke="#231812" stroke-width="3.8" stroke-linejoin="round" />
+                  <!-- Vertical Wood Planks on Door -->
+                  <line x1="103" y1="135" x2="103" y2="251" stroke="#231812" stroke-width="2" />
+                  <line x1="112" y1="137" x2="112" y2="249" stroke="#231812" stroke-width="2" />
+                  <!-- Round Door Handle -->
+                  <circle cx="115" cy="196" r="4.2" fill="#E5C39C" stroke="#231812" stroke-width="2.4" />
+                  <circle cx="91" cy="196" r="3.2" fill="#A6754B" stroke="#231812" stroke-width="2.2" />
+                </g>
+
+                <!-- Cheerful Mushroom Mascot Standing in Doorway (Animated subtle float) -->
+                <g class="animate-mascot">
+                  <!-- Cute Little Feet -->
+                  <path d="M144 236 L144 244 Q138 246 137 243 Q137 239 144 238" fill="#FFFDF9" stroke="#231812" stroke-width="3" stroke-linecap="round" />
+                  <path d="M176 236 L176 244 Q182 246 183 243 Q183 239 176 238" fill="#FFFDF9" stroke="#231812" stroke-width="3" stroke-linecap="round" />
+
+                  <!-- Waving Open Arms -->
+                  <path d="M137 205 Q118 197 120 206 Q122 214 138 214" fill="#FFFDF9" stroke="#231812" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" />
+                  <path d="M183 205 Q202 197 200 206 Q198 214 182 214" fill="#FFFDF9" stroke="#231812" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" />
+
+                  <!-- Plump White Mushroom Stem Body -->
+                  <path d="M138 194 C138 184, 182 184, 182 194 L184 226 C184 238, 136 238, 136 226 Z" fill="#FFFDF9" stroke="#231812" stroke-width="3.6" />
+
+                  <!-- Mushroom Cap Underside Gills -->
+                  <ellipse cx="160" cy="188" rx="41" ry="12" fill="#D8C2A6" stroke="#231812" stroke-width="3.2" />
+                  <line x1="134" y1="186" x2="142" y2="191" stroke="#6E4E32" stroke-width="2" />
+                  <line x1="147" y1="184" x2="151" y2="191" stroke="#6E4E32" stroke-width="2" />
+                  <line x1="160" y1="184" x2="160" y2="191" stroke="#6E4E32" stroke-width="2" />
+                  <line x1="173" y1="184" x2="169" y2="191" stroke="#6E4E32" stroke-width="2" />
+                  <line x1="186" y1="186" x2="178" y2="191" stroke="#6E4E32" stroke-width="2" />
+
+                  <!-- Warm Spotted Brown Mushroom Cap -->
+                  <path d="M117 187 C117 151, 203 151, 203 187 C192 180, 128 180, 117 187 Z" fill="#9A6D42" stroke="#231812" stroke-width="3.6" stroke-linejoin="round" />
+                  <!-- Cap Highlight Rim -->
+                  <path d="M126 173 Q160 153 194 173" fill="none" stroke="#B98A5B" stroke-width="3" stroke-linecap="round" />
+
+                  <!-- Creamy White Spots on Cap -->
+                  <ellipse cx="136" cy="174" rx="4.5" ry="3.2" fill="#FFFDF9" />
+                  <ellipse cx="151" cy="165" rx="5.5" ry="4" fill="#FFFDF9" />
+                  <ellipse cx="170" cy="166" rx="5" ry="3.6" fill="#FFFDF9" />
+                  <ellipse cx="185" cy="175" rx="4.2" ry="3" fill="#FFFDF9" />
+                  <circle cx="160" cy="175" r="3" fill="#FFFDF9" />
+
+                  <!-- Cheerful Face -->
+                  <!-- Eyes with tiny shine -->
+                  <circle cx="149" cy="207" r="3.8" fill="#231812" />
+                  <circle cx="148" cy="205.8" r="1.2" fill="#FFFDF9" />
+                  <circle cx="171" cy="207" r="3.8" fill="#231812" />
+                  <circle cx="170" cy="205.8" r="1.2" fill="#FFFDF9" />
+
+                  <!-- Rosy Warm Cheeks -->
+                  <ellipse cx="142" cy="213" rx="4.2" ry="2.2" fill="#E3B396" opacity="0.8" />
+                  <ellipse cx="178" cy="213" rx="4.2" ry="2.2" fill="#E3B396" opacity="0.8" />
+
+                  <!-- Happy Open Smile -->
+                  <path d="M154 213 Q160 222 166 213 Z" fill="#8C3B2B" stroke="#231812" stroke-width="2.4" stroke-linejoin="round" />
+                </g>
+              </svg>
+            </div>
+
+            <!-- Classic Brand Lockup inside Showcase Card -->
+            <div class="text-center mt-1">
+              <h2 class="font-editorial font-bold text-2xl sm:text-3xl tracking-wider text-espresso">THE KOON HOUSE</h2>
+              <!-- Divider with mini mushroom icon -->
+              <div class="flex items-center justify-center gap-3 my-2">
+                <span class="h-[1.5px] w-16 bg-espresso/70"></span>
+                <svg class="w-5 h-5 text-espresso" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M4 13C4 7.5 20 7.5 20 13H4Z" fill="#F2ECE1" />
+                  <path d="M10 13V19C10 20.1 14 20.1 14 19V13" />
+                </svg>
+                <span class="h-[1.5px] w-16 bg-espresso/70"></span>
+              </div>
+              <p class="text-sm font-medium text-capBrown tracking-wide">Homegrown Premium Mushroom</p>
+            </div>
+
+            <!-- Today's Quick Harvest Highlight Footer -->
+            <div class="mt-5 pt-4 border-t border-clayDark flex items-center justify-between text-xs text-espressoLight">
+              <span>Next Delivery Drop: <strong class="text-espresso">Today, 5:30 PM</strong></span>
+              <a href="#varieties" class="font-bold text-capBrown hover:underline">Order Now →</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 3. INTERACTIVE MUSHROOM VARIETIES STOREFRONT ==================== -->
+  <section id="varieties" class="py-16 sm:py-24 bg-clay/55 border-y border-clayDark/60">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Section Header -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-capBrown">Fresh From Our Growing Rooms</span>
+          <h2 class="font-editorial font-bold text-3xl sm:text-4xl text-espresso mt-1">Today’s Koon Harvest &amp; Grow Kits</h2>
+          <p class="text-sm sm:text-base text-espressoLight mt-2 max-w-2xl">
+            Select your preferred pack weight (250g, 500g, or 1kg) and add straight to your harvest basket. Harvested to order for peak freshness.
+          </p>
+        </div>
+
+        <!-- Category Filter Tabs -->
+        <div id="filter-tabs" class="flex flex-wrap gap-2">
+          <button onclick="setFilter('all')" data-filter="all" class="filter-btn active px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all bg-espresso text-warmWhite shadow-sm cursor-pointer">
+            All Varieties
+          </button>
+          <button onclick="setFilter('culinary')" data-filter="culinary" class="filter-btn px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all bg-warmWhite text-espressoLight hover:bg-clayDark/60 border border-clayDark cursor-pointer">
+            Culinary Favorites
+          </button>
+          <button onclick="setFilter('gourmet')" data-filter="gourmet" class="filter-btn px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all bg-warmWhite text-espressoLight hover:bg-clayDark/60 border border-clayDark cursor-pointer">
+            Gourmet &amp; Medicinal
+          </button>
+          <button onclick="setFilter('kits')" data-filter="kits" class="filter-btn px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all bg-warmWhite text-espressoLight hover:bg-clayDark/60 border border-clayDark cursor-pointer">
+            Grow Kits
+          </button>
+        </div>
+      </div>
+
+      <!-- Product Grid (Rendered dynamically via JS for interactive weight selection & live cart sync) -->
+      <div id="products-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+        <!-- Cards injected by JavaScript -->
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== 4. 'INSIDE THE KOON HOUSE' — CULTIVATION CRAFT ==================== -->
+  <section id="how-we-grow" class="py-16 sm:py-24 bg-parchment">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="text-center max-w-3xl mx-auto mb-14">
+        <span class="inline-block px-3.5 py-1 rounded-full bg-sageLight text-sage text-xs font-bold uppercase tracking-wider mb-3">Inside The Koon House</span>
+        <h2 class="font-editorial font-bold text-3xl sm:text-4xl text-espresso">Cultivated With Patience, Pure Mist &amp; Zero Chemicals</h2>
+        <p class="text-sm sm:text-base text-espressoLight mt-3 leading-relaxed">
+          Every batch inside our cozy insulated growing house mimics the cool, damp forest floor—yielding plump, aromatic mushrooms naturally rich in protein, beta-glucans, and umami.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <!-- Step 1 -->
+        <div class="bg-clay rounded-3xl p-7 sm:p-8 border border-clayDark/80 relative flex flex-col justify-between hover:shadow-warm transition-shadow">
+          <div>
+            <div class="flex items-center justify-between mb-6">
+              <div class="w-14 h-14 rounded-2xl bg-warmWhite border border-woodAmber/30 flex items-center justify-center text-capBrown shadow-sm">
+                <!-- Organic Substrate SVG -->
+                <svg class="w-8 h-8" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M8 26C8 19 28 19 28 26V29H8V26Z" fill="#E5DCCB" />
+                  <path d="M18 19V10M18 13C15 10 11 11 11 14C14 15 17 14 18 13ZM18 11C21 8 25 9 25 12C22 13 19 12 18 11Z" stroke="#4A6B4C" stroke-linecap="round" />
+                </svg>
+              </div>
+              <span class="font-editorial font-bold text-4xl text-woodAmber/35">01</span>
+            </div>
+            <h3 class="font-editorial font-bold text-xl text-espresso mb-2.5">Organic Substrate &amp; Pure Spawn</h3>
+            <p class="text-sm text-espressoLight leading-relaxed">
+              We blend locally sourced paddy straw, hardwood sawdust, and organic bran—steam-sterilized without a single drop of bleach, fungicides, or synthetic boosters.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-clayDark/70 flex items-center gap-2 text-xs font-semibold text-sage">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+            <span>100% Chemical &amp; Pesticide Free</span>
+          </div>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="bg-clay rounded-3xl p-7 sm:p-8 border border-clayDark/80 relative flex flex-col justify-between hover:shadow-warm transition-shadow">
+          <div>
+            <div class="flex items-center justify-between mb-6">
+              <div class="w-14 h-14 rounded-2xl bg-warmWhite border border-woodAmber/30 flex items-center justify-center text-capBrown shadow-sm">
+                <!-- Climate Controlled Cozy Hut SVG -->
+                <svg class="w-8 h-8" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M6 17L18 7L30 17V29H6V17Z" fill="#E5DCCB" />
+                  <path d="M14 23C14 20.5 18 16 18 16C18 16 22 20.5 22 23C22 25.2 20.2 27 18 27C15.8 27 14 25.2 14 23Z" fill="#8C6239" />
+                </svg>
+              </div>
+              <span class="font-editorial font-bold text-4xl text-woodAmber/35">02</span>
+            </div>
+            <h3 class="font-editorial font-bold text-xl text-espresso mb-2.5">Climate-Controlled Cozy Hut</h3>
+            <p class="text-sm text-espressoLight leading-relaxed">
+              Inside our shaded mud-and-timber fruiting rooms, micro-foggers maintain 88% humidity, gentle cross-breezes, and soft ambient light so caps grow thick and velvety.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-clayDark/70 flex items-center gap-2 text-xs font-semibold text-sage">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+            <span>Filtered RO Water Misting</span>
+          </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="bg-clay rounded-3xl p-7 sm:p-8 border border-clayDark/80 relative flex flex-col justify-between hover:shadow-warm transition-shadow">
+          <div>
+            <div class="flex items-center justify-between mb-6">
+              <div class="w-14 h-14 rounded-2xl bg-warmWhite border border-woodAmber/30 flex items-center justify-center text-capBrown shadow-sm">
+                <!-- Hand Picked Harvest Basket SVG -->
+                <svg class="w-8 h-8" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M10 17C10 11 26 11 26 17H10Z" fill="#8C6239" />
+                  <path d="M15 17V23C15 24.5 21 24.5 21 23V17" fill="#FFFDF9" />
+                  <path d="M7 25H29L27 30H9L7 25Z" fill="#E5DCCB" />
+                </svg>
+              </div>
+              <span class="font-editorial font-bold text-4xl text-woodAmber/35">03</span>
+            </div>
+            <h3 class="font-editorial font-bold text-xl text-espresso mb-2.5">Hand-Picked at Peak Bloom</h3>
+            <p class="text-sm text-espressoLight leading-relaxed">
+              We harvest at dawn right before spore drop—when flavor and crispness peak—and pack in breathable kraft paper bags for same-day doorstep delivery.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-clayDark/70 flex items-center gap-2 text-xs font-semibold text-sage">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+            <span>Breathable Kraft Paper Packaging</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== 5. FARM-TO-KITCHEN & CHEF'S CORNER (RECIPES & CARE) ==================== -->
+  <section id="farm-to-kitchen" class="py-16 sm:py-24 bg-espresso text-warmWhite">
+    <div id="recipes-care" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+        
+        <!-- Left Column: Farm-to-Kitchen Promise -->
+        <div class="lg:col-span-5 space-y-6">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-capBrown/30 border border-woodAmber/40 text-clay text-xs font-bold uppercase tracking-wider">
+            Chef &amp; Home Cook Corner
+          </span>
+          <h2 class="font-editorial font-bold text-3xl sm:text-4xl text-warmWhite leading-tight">
+            From Cozy Hut to Sizzling Skillet in Hours
+          </h2>
+          <p class="text-sm sm:text-base text-clay/85 leading-relaxed">
+            Supermarket mushrooms often sit in plastic wrap for days, losing moisture and turning slimy. Our <strong class="text-warmWhite">Koon</strong> arrive dry, firm, and ready to sear into golden, meaty perfection.
+          </p>
+
+          <!-- Interactive Recipe/Care Selector Pills -->
+          <div class="space-y-2.5 pt-2">
+            <button onclick="selectGuide('pepper-roast')" id="guide-btn-pepper-roast" class="guide-tab w-full text-left p-4 rounded-2xl bg-capBrown text-warmWhite border border-woodAmber transition-all flex items-center justify-between cursor-pointer">
+              <div>
+                <p class="font-editorial font-bold text-base">Crispy Kerala Pepper Koon Roast</p>
+                <p class="text-xs text-clay/90 mt-0.5">Best with Milky (Palkoon) or Pearl Oyster • 15 mins</p>
+              </div>
+              <span class="text-lg">→</span>
+            </button>
+
+            <button onclick="selectGuide('garlic-butter')" id="guide-btn-garlic-butter" class="guide-tab w-full text-left p-4 rounded-2xl bg-espressoLight/60 hover:bg-espressoLight text-clay border border-espressoLight transition-all flex items-center justify-between cursor-pointer">
+              <div>
+                <p class="font-editorial font-bold text-base">Golden Garlic-Herb Oyster &amp; Lion’s Mane Sear</p>
+                <p class="text-xs text-clay/70 mt-0.5">Best with Pink Flamingo, Oyster &amp; Lion’s Mane • 10 mins</p>
+              </div>
+              <span class="text-lg">→</span>
+            </button>
+
+            <button onclick="selectGuide('storage-care')" id="guide-btn-storage-care" class="guide-tab w-full text-left p-4 rounded-2xl bg-espressoLight/60 hover:bg-espressoLight text-clay border border-espressoLight transition-all flex items-center justify-between cursor-pointer">
+              <div>
+                <p class="font-editorial font-bold text-base">How to Store &amp; Clean Fresh Koon Properly</p>
+                <p class="text-xs text-clay/70 mt-0.5">Keep your harvest crisp for up to 7 days in the fridge</p>
+              </div>
+              <span class="text-lg">→</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Column: Dynamic Recipe & Storage Card -->
+        <div class="lg:col-span-7">
+          <div id="guide-content-card" class="bg-warmWhite text-espresso rounded-[2rem] p-6 sm:p-9 shadow-warm-lg border-2 border-woodAmber/40">
+            <!-- Content populated dynamically by JS -->
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 6. WHOLESALE & RESTAURANT INQUIRY BANNER ==================== -->
+  <section id="wholesale" class="py-16 sm:py-20 bg-parchment">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="bg-clay rounded-[2.25rem] p-8 sm:p-12 border-2 border-woodAmber/30 shadow-warm relative overflow-hidden">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-7 space-y-4">
+            <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-warmWhite text-capBrown text-xs font-bold uppercase tracking-wider border border-clayDark">
+              For Chefs, Cafés &amp; Organic Grocers
+            </span>
+            <h2 class="font-editorial font-bold text-2xl sm:text-4xl text-espresso">
+              Partner With The Koon House for Standing Weekly Harvests
+            </h2>
+            <p class="text-sm sm:text-base text-espressoLight leading-relaxed">
+              We supply farm-direct culinary mushrooms in bulk 2kg–20kg crates with custom harvest schedules, consistent sizing, and wholesale farm pricing across Kerala &amp; neighboring culinary hubs.
+            </p>
+            <div class="flex flex-wrap gap-4 pt-1 text-xs sm:text-sm font-semibold text-espresso">
+              <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-sage"></span> Reliable Dawn Drops</span>
+              <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-sage"></span> Custom Exotic Batches (Lion’s Mane &amp; King Trumpet)</span>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 bg-warmWhite p-6 rounded-3xl border border-clayDark shadow-sm">
+            <h3 class="font-editorial font-bold text-lg text-espresso mb-3">Request Wholesale Price List</h3>
+            <form onsubmit="handleWholesaleSubmit(event)" class="space-y-3">
+              <input type="text" required placeholder="Restaurant / Store Name" class="w-full px-4 py-2.5 rounded-xl bg-parchment border border-clayDark text-sm focus:outline-none focus:border-capBrown" />
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <input type="tel" required placeholder="Phone / WhatsApp" class="w-full px-4 py-2.5 rounded-xl bg-parchment border border-clayDark text-sm focus:outline-none focus:border-capBrown" />
+                <select class="w-full px-4 py-2.5 rounded-xl bg-parchment border border-clayDark text-sm text-espresso focus:outline-none focus:border-capBrown">
+                  <option>2–5 kg / week</option>
+                  <option>5–15 kg / week</option>
+                  <option>15+ kg / week</option>
+                </select>
+              </div>
+              <button type="submit" class="w-full bg-espresso hover:bg-capBrown text-warmWhite font-semibold py-3 rounded-xl text-sm transition-colors cursor-pointer">
+                Get Wholesale Harvest Rates
+              </button>
+            </form>
+            <p id="wholesale-feedback" class="hidden mt-3 text-xs font-semibold text-sage bg-sageLight p-2.5 rounded-xl text-center">
+              Thank you! Our farm manager will WhatsApp our wholesale harvest sheet within 2 hours.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 7. WARM FOOTER ==================== -->
+  <footer class="bg-clayDark/55 border-t border-clayDark pt-14 pb-10 text-espresso">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-clayDark">
+        
+        <!-- Brand Column -->
+        <div class="space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-warmWhite border border-espresso flex items-center justify-center">
+              <svg viewBox="0 0 24 24" class="w-6 h-6" fill="none" stroke="#231812" stroke-width="2">
+                <path d="M4 13C4 7.5 20 7.5 20 13H4Z" fill="#8C6239" />
+                <path d="M9.5 13V19C9.5 20.2 14.5 20.2 14.5 19V13" fill="#FFFDF9" />
+              </svg>
+            </div>
+            <div>
+              <span class="block font-editorial font-bold text-lg tracking-wide">THE KOON HOUSE</span>
+              <span class="block text-xs text-capBrown font-medium">Homegrown Premium Mushroom</span>
+            </div>
+          </div>
+          <p class="text-sm text-espressoLight leading-relaxed">
+            Small-batch, chemical-free gourmet mushroom cultivation rooted in organic care and local sustainability.
+          </p>
+        </div>
+
+        <!-- Quick Links -->
+        <div>
+          <h4 class="font-editorial font-bold text-base mb-4">Explore</h4>
+          <ul class="space-y-2.5 text-sm text-espressoLight">
+            <li><a href="#varieties" class="hover:text-capBrown transition-colors">Fresh Koon Storefront</a></li>
+            <li><a href="#varieties" onclick="setFilter('kits')" class="hover:text-capBrown transition-colors">Home Grow-Your-Own Kits</a></li>
+            <li><a href="#how-we-grow" class="hover:text-capBrown transition-colors">Our Cultivation Process</a></li>
+            <li><a href="#recipes-care" class="hover:text-capBrown transition-colors">Recipes &amp; Storage Guide</a></li>
+          </ul>
+        </div>
+
+        <!-- Farm Hours & Location -->
+        <div>
+          <h4 class="font-editorial font-bold text-base mb-4">The Cozy Hut &amp; Hours</h4>
+          <ul class="space-y-2.5 text-sm text-espressoLight">
+            <li><strong>Farm Gate Pickup:</strong> Mon – Sun, 7:30 AM – 6:30 PM</li>
+            <li><strong>Morning Harvest Drop:</strong> 8:00 AM – 11:00 AM</li>
+            <li><strong>Evening Harvest Drop:</strong> 4:30 PM – 7:30 PM</li>
+            <li class="pt-1 text-capBrown font-medium">hello@thekoonhouse.in • +91 98470 55210</li>
+          </ul>
+        </div>
+
+        <!-- Harvest Alert Newsletter -->
+        <div>
+          <h4 class="font-editorial font-bold text-base mb-4">Morning Harvest Alerts</h4>
+          <p class="text-sm text-espressoLight mb-3">
+            Get notified when limited batches of Lion’s Mane &amp; Pink Flamingo Oyster are ready to pick.
+          </p>
+          <form onsubmit="handleNewsletterSubmit(event)" class="flex gap-2">
+            <input type="email" required placeholder="Your email address" class="w-full px-3.5 py-2.5 rounded-xl bg-warmWhite border border-clayDark text-sm focus:outline-none focus:border-capBrown" />
+            <button type="submit" class="px-4 py-2.5 rounded-xl bg-capBrown hover:bg-espresso text-warmWhite text-sm font-semibold transition-colors shrink-0 cursor-pointer">
+              Join
+            </button>
+          </form>
+          <p id="newsletter-feedback" class="hidden mt-2 text-xs font-semibold text-sage">
+            You’re on the dawn harvest list!
+          </p>
+        </div>
+
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-espressoLight">
+        <p>© 2026 THE KOON HOUSE — Homegrown Premium Mushroom. All rights reserved.</p>
+        <p>Grown organically in small batches with love &amp; fresh mist.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== SLIDE-OUT INTERACTIVE CART DRAWER ==================== -->
+  <div id="cart-backdrop" onclick="toggleCartDrawer(false)" class="fixed inset-0 bg-espresso/50 backdrop-blur-xs z-50 hidden transition-opacity"></div>
+  <aside id="cart-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-parchment shadow-2xl z-50 transform translate-x-full transition-transform duration-300 flex flex-col border-l border-clayDark">
+    
+    <!-- Drawer Header -->
+    <div class="px-6 py-5 bg-clay border-b border-clayDark flex items-center justify-between">
+      <div>
+        <h3 class="font-editorial font-bold text-xl text-espresso">Your Fresh Harvest Basket</h3>
+        <p class="text-xs text-capBrown font-medium">Packed in breathable kraft paper bags</p>
+      </div>
+      <button onclick="toggleCartDrawer(false)" class="p-2 rounded-full bg-warmWhite text-espresso hover:bg-clayDark transition-colors cursor-pointer" aria-label="Close Cart">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Drawer Body (Cart Items + Checkout Form OR Order Confirmation Receipt) -->
+    <div id="cart-body" class="flex-1 overflow-y-auto p-6 space-y-6">
+      <!-- Populated dynamically via JS -->
+    </div>
+
+    <!-- Drawer Footer (Checkout Action) -->
+    <div id="cart-footer" class="p-6 bg-clay border-t border-clayDark space-y-3">
+      <!-- Populated dynamically via JS -->
+    </div>
+
+  </aside>
+
+  <!-- Toast Notification Banner -->
+  <div id="toast-notification" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden items-center gap-2.5 bg-espresso text-warmWhite px-5 py-3 rounded-full shadow-warm-lg text-sm font-medium border border-woodAmber/40">
+    <span class="w-2 h-2 rounded-full bg-sage"></span>
+    <span id="toast-message">Added to harvest basket</span>
+  </div>
+
+  <!-- ==================== JAVASCRIPT APPLICATION LOGIC ==================== -->
+  <script>
+    // 1. PRODUCT CATALOG DATA (Authentic Kerala/Indian Koon Varieties + Gourmet & Grow Kits)
+    const PRODUCTS = [
+      {
+        id: 'pearl-oyster',
+        name: 'Pearl Oyster Mushroom',
+        localName: 'Chippikoon',
+        category: 'culinary',
+        badge: 'Daily Harvest Favorite',
+        badgeColor: 'bg-sageLight text-sage',
+        basePrice250g: 95,
+        flavorTags: ['Delicate', 'Mild Nutty Sweetness', 'Velvety'],
+        textureNote: 'Tender ruffled caps that crisp beautifully at the edges when pan-roasted.',
+        accentFill: '#D8C7B2',
+        capColor: '#B89E82',
+        spots: false
+      },
+      {
+        id: 'milky-mushroom',
+        name: 'Milky Mushroom',
+        localName: 'Palkoon',
+        category: 'culinary',
+        badge: 'Kerala Classic',
+        badgeColor: 'bg-clay text-capBrown',
+        basePrice250g: 110,
+        flavorTags: ['Meaty & Hearty', 'Subtle Sweet Umami', 'Firm'],
+        textureNote: 'Thick snow-white stems and plump caps that hold their bite in spicy roasts & curries.',
+        accentFill: '#F4EFE6',
+        capColor: '#FFFDF9',
+        spots: false
+      },
+      {
+        id: 'pink-flamingo',
+        name: 'Pink Flamingo Oyster',
+        localName: 'Rose Chippikoon',
+        category: 'culinary',
+        badge: 'Limited Batch',
+        badgeColor: 'bg-amber-100 text-amber-900',
+        basePrice250g: 140,
+        flavorTags: ['Savory', 'Crisp Bacon-Like Sear', 'Vibrant'],
+        textureNote: 'Stunning coral-pink clusters that turn golden and crispy in hot coconut oil or butter.',
+        accentFill: '#F5D0C5',
+        capColor: '#E28574',
+        spots: false
+      },
+      {
+        id: 'lions-mane',
+        name: 'Lion’s Mane Pom-Pom',
+        localName: 'Gourmet Nootropic',
+        category: 'gourmet',
+        badge: 'Brain-Boosting Delicacy',
+        badgeColor: 'bg-sageLight text-sage',
+        basePrice250g: 240,
+        flavorTags: ['Seafood-Like Tenderness', 'Sweet Lobster Notes', 'Juicy'],
+        textureNote: 'Shaggy ivory cascades prized by chefs for crab-cake textures and cognitive wellness.',
+        accentFill: '#F7F3EA',
+        capColor: '#EFE7D6',
+        spots: false,
+        isShaggy: true
+      },
+      {
+        id: 'king-trumpet',
+        name: 'King Trumpet (King Oyster)',
+        localName: 'Royal Steak Koon',
+        category: 'gourmet',
+        badge: 'Chef’s Pick',
+        badgeColor: 'bg-clay text-capBrown',
+        basePrice250g: 190,
+        flavorTags: ['Deep Woodsy Umami', 'Scallop-Like Stems', 'Rich'],
+        textureNote: 'Thick, meaty stems ideal for scoring and searing like plant-based scallops.',
+        accentFill: '#E3D3BE',
+        capColor: '#8C6239',
+        spots: true
+      },
+      {
+        id: 'grow-kit',
+        name: 'Home Grow-Your-Own Koon Kit',
+        localName: 'Ready-to-Fruit Organic Block',
+        category: 'kits',
+        badge: 'Harvest in 7 Days',
+        badgeColor: 'bg-sageLight text-sage',
+        basePrice250g: 299,
+        isKit: true,
+        flavorTags: ['3+ Harvest Flushes', 'Kid-Friendly', 'Just Mist Water'],
+        textureNote: 'Fully colonized 1.5kg organic substrate block + mist sprayer. Watch fresh Koon bloom on your counter!',
+        accentFill: '#D4C3AE',
+        capColor: '#9A6D42',
+        spots: true
+      }
+    ];
+
+    // Weight multipliers for fresh mushrooms
+    const WEIGHT_OPTIONS = [
+      { label: '250g', multiplier: 1 },
+      { label: '500g', multiplier: 1.9 }, // slight bundle value
+      { label: '1kg', multiplier: 3.6 }
+    ];
+
+    // State Management
+    let currentFilter = 'all';
+    let selectedWeights = {}; // productId -> weightLabel ('250g' | '500g' | '1kg')
+    let cart = [
+      { productId: 'pearl-oyster', weight: '250g', qty: 1 },
+      { productId: 'milky-mushroom', weight: '500g', qty: 1 }
+    ];
+    let orderConfirmedData = null;
+
+    // Initialize default weights
+    PRODUCTS.forEach(p => {
+      selectedWeights[p.id] = p.isKit ? '1.5kg Block' : '250g';
+    });
+
+    // Helper: Calculate price for a product & weight
+    function getItemPrice(product, weightLabel) {
+      if (product.isKit) return product.basePrice250g;
+      const opt = WEIGHT_OPTIONS.find(w => w.label === weightLabel) || WEIGHT_OPTIONS[0];
+      return Math.round(product.basePrice250g * opt.multiplier);
+    }
+
+    // Helper: Custom botanical SVG artwork for each mushroom card
+    function renderProductIllustration(p) {
+      if (p.isKit) {
+        return `
+          <svg viewBox="0 0 160 110" class="w-36 h-24 mx-auto">
+            <!-- Kraft Grow Block -->
+            <rect x="44" y="42" width="72" height="56" rx="10" fill="#B58E63" stroke="#231812" stroke-width="2.5" />
+            <path d="M44 54 H116" stroke="#231812" stroke-width="2" stroke-dasharray="4 3" />
+            <!-- Sprouting Mushrooms -->
+            <path d="M62 42 C62 26, 94 26, 94 42 Z" fill="#9A6D42" stroke="#231812" stroke-width="2.3" />
+            <circle cx="72" cy="34" r="2" fill="#FFFDF9" />
+            <circle cx="82" cy="33" r="2.4" fill="#FFFDF9" />
+            <path d="M88 42 C88 30, 110 30, 110 42 Z" fill="#C49666" stroke="#231812" stroke-width="2.2" />
+            <!-- Mist droplets -->
+            <circle cx="34" cy="34" r="2" fill="#4A6B4C" />
+            <circle cx="126" cy="30" r="2.2" fill="#4A6B4C" />
+          </svg>
+        `;
+      }
+      if (p.isShaggy) {
+        return `
+          <svg viewBox="0 0 160 110" class="w-36 h-24 mx-auto">
+            <path d="M50 72 C42 42, 118 42, 110 72 C114 86, 46 86, 50 72 Z" fill="${p.capColor}" stroke="#231812" stroke-width="2.5" />
+            <path d="M58 68 V84 M68 65 V88 M78 64 V90 M88 65 V88 M98 68 V84 M63 54 V72 M74 50 V74 M85 52 V73 M94 56 V72" stroke="#8C6239" stroke-width="2" stroke-linecap="round" />
+          </svg>
+        `;
+      }
+      return `
+        <svg viewBox="0 0 160 110" class="w-36 h-24 mx-auto">
+          <!-- Back smaller mushroom -->
+          <path d="M92 60 V86 C92 89, 106 89, 106 86 V60" fill="#FFFDF9" stroke="#231812" stroke-width="2.2" />
+          <path d="M80 61 C80 43, 118 43, 118 61 Z" fill="${p.accentFill}" stroke="#231812" stroke-width="2.3" />
+          <!-- Front main mushroom -->
+          <path d="M56 56 V90 C56 94, 76 94, 76 90 V56" fill="#FFFDF9" stroke="#231812" stroke-width="2.5" />
+          <path d="M38 57 C38 31, 94 31, 94 57 Z" fill="${p.capColor}" stroke="#231812" stroke-width="2.5" />
+          ${p.spots ? `
+            <circle cx="56" cy="44" r="2.5" fill="#FFFDF9" />
+            <circle cx="68" cy="41" r="3" fill="#FFFDF9" />
+            <circle cx="79" cy="46" r="2.2" fill="#FFFDF9" />
+          ` : ''}
+        </svg>
+      `;
+    }
+
+    // 2. RENDER STOREFRONT PRODUCTS
+    function renderProducts() {
+      const grid = document.getElementById('products-grid');
+      const filtered = currentFilter === 'all'
+        ? PRODUCTS
+        : PRODUCTS.filter(p => p.category === currentFilter);
+
+      grid.innerHTML = filtered.map(product => {
+        const activeWeight = selectedWeights[product.id];
+        const price = getItemPrice(product, activeWeight);
+        const cartItem = cart.find(c => c.productId === product.id && c.weight === activeWeight);
+        const qtyInCart = cartItem ? cartItem.qty : 0;
+
+        return `
+          <article class="bg-warmWhite rounded-[1.75rem] border border-clayDark hover:border-woodAmber/60 p-6 flex flex-col justify-between shadow-sm hover:shadow-warm transition-all">
+            <div>
+              <!-- Top Badge & Local Name -->
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="px-3 py-1 rounded-full text-[11px] font-bold ${product.badgeColor}">
+                  ${product.badge}
+                </span>
+                <span class="text-xs font-semibold text-capBrown">${product.localName}</span>
+              </div>
+
+              <!-- Custom Botanical Illustration Box -->
+              <div class="bg-parchment rounded-2xl py-4 px-3 mb-4 border border-clayDark/50 flex items-center justify-center">
+                ${renderProductIllustration(product)}
+              </div>
+
+              <!-- Product Name & Description -->
+              <h3 class="font-editorial font-bold text-xl text-espresso">${product.name}</h3>
+              <p class="text-xs sm:text-sm text-espressoLight mt-1.5 leading-relaxed">
+                ${product.textureNote}
+              </p>
+
+              <!-- Flavor Profile Tags -->
+              <div class="flex flex-wrap gap-1.5 mt-3.5">
+                ${product.flavorTags.map(tag => `
+                  <span class="px-2.5 py-1 rounded-lg bg-clay text-espresso text-[11px] font-medium">
+                    ${tag}
+                  </span>
+                `).join('')}
+              </div>
+            </div>
+
+            <!-- Weight Selector + Price & Interactive Cart Controls -->
+            <div class="mt-6 pt-4 border-t border-clayDark/60 space-y-4">
+              <!-- Weight Options -->
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-semibold text-espressoLight">Pack Size:</span>
+                ${product.isKit ? `
+                  <span class="px-3 py-1 rounded-lg bg-clay text-espresso text-xs font-bold">1.5 kg Organic Block</span>
+                ` : `
+                  <div class="inline-flex rounded-xl bg-clay p-1 gap-1">
+                    ${WEIGHT_OPTIONS.map(opt => `
+                      <button
+                        onclick="selectWeight('${product.id}', '${opt.label}')"
+                        class="px-2.5 py-1 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+                          activeWeight === opt.label
+                            ? 'bg-espresso text-warmWhite shadow-xs'
+                            : 'text-espressoLight hover:text-espresso'
+                        }"
+                      >
+                        ${opt.label}
+                      </button>
+                    `).join('')}
+                  </div>
+                `}
+              </div>
+
+              <!-- Price & Add / +/- Stepper -->
+              <div class="flex items-center justify-between gap-3">
+                <div>
+                  <span class="font-editorial font-bold text-2xl text-espresso">₹${price}</span>
+                  <span class="text-xs text-espressoLight block">${product.isKit ? 'Complete Kit' : `per ${activeWeight} fresh pack`}</span>
+                </div>
+
+                ${qtyInCart === 0 ? `
+                  <button
+                    onclick="updateCartItem('${product.id}', '${activeWeight}', 1)"
+                    class="inline-flex items-center gap-1.5 bg-capBrown hover:bg-espresso text-warmWhite font-semibold px-4 py-2.5 rounded-full text-xs sm:text-sm transition-all active:scale-95 cursor-pointer"
+                  >
+                    <span>+ Add to Basket</span>
+                  </button>
+                ` : `
+                  <div class="inline-flex items-center bg-espresso text-warmWhite rounded-full p-1 shadow-xs">
+                    <button
+                      onclick="updateCartItem('${product.id}', '${activeWeight}', -1)"
+                      class="w-8 h-8 rounded-full hover:bg-capBrown flex items-center justify-center font-bold text-base transition-colors cursor-pointer"
+                      aria-label="Decrease quantity"
+                    >−</button>
+                    <span class="px-3 text-sm font-bold">${qtyInCart}</span>
+                    <button
+                      onclick="updateCartItem('${product.id}', '${activeWeight}', 1)"
+                      class="w-8 h-8 rounded-full hover:bg-capBrown flex items-center justify-center font-bold text-base transition-colors cursor-pointer"
+                      aria-label="Increase quantity"
+                    >+</button>
+                  </div>
+                `}
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function setFilter(category) {
+      currentFilter = category;
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        const isMatch = btn.getAttribute('data-filter') === category;
+        if (isMatch) {
+          btn.className = 'filter-btn active px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all bg-espresso text-warmWhite shadow-sm cursor-pointer';
+        } else {
+          btn.className = 'filter-btn px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all bg-warmWhite text-espressoLight hover:bg-clayDark/60 border border-clayDark cursor-pointer';
+        }
+      });
+      renderProducts();
+    }
+
+    function selectWeight(productId, weightLabel) {
+      selectedWeights[productId] = weightLabel;
+      renderProducts();
+    }
+
+    // 3. CART LOGIC & DRAWER RENDERING
+    function updateCartItem(productId, weight, delta) {
+      orderConfirmedData = null; // reset receipt view if user edits cart
+      const existingIndex = cart.findIndex(item => item.productId === productId && item.weight === weight);
+      const product = PRODUCTS.find(p => p.id === productId);
+
+      if (existingIndex > -1) {
+        cart[existingIndex].qty += delta;
+        if (cart[existingIndex].qty <= 0) {
+          cart.splice(existingIndex, 1);
+        }
+      } else if (delta > 0) {
+        cart.push({ productId, weight, qty: delta });
+      }
+
+      updateCartBadge();
+      renderProducts();
+      renderCartDrawer();
+
+      if (delta > 0 && product) {
+        showToast(`Added ${product.name} (${weight}) to basket`);
+      }
+    }
+
+    function updateCartBadge() {
+      const totalCount = cart.reduce((sum, item) => sum + item.qty, 0);
+      const badge = document.getElementById('nav-cart-badge');
+      badge.textContent = totalCount;
+    }
+
+    function toggleCartDrawer(open) {
+      const drawer = document.getElementById('cart-drawer');
+      const backdrop = document.getElementById('cart-backdrop');
+      if (open) {
+        renderCartDrawer();
+        backdrop.classList.remove('hidden');
+        drawer.classList.remove('translate-x-full');
+      } else {
+        backdrop.classList.add('hidden');
+        drawer.classList.add('translate-x-full');
+      }
+    }
+
+    function renderCartDrawer() {
+      const body = document.getElementById('cart-body');
+      const footer = document.getElementById('cart-footer');
+
+      // Show Order Confirmation Receipt if placed
+      if (orderConfirmedData) {
+        body.innerHTML = `
+          <div class="bg-warmWhite rounded-3xl p-6 border-2 border-sage/40 text-center space-y-4">
+            <div class="w-14 h-14 rounded-full bg-sageLight text-sage mx-auto flex items-center justify-center">
+              <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+              </svg>
+            </div>
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-sage">Harvest Reserved!</span>
+              <h4 class="font-editorial font-bold text-2xl text-espresso mt-1">Order #${orderConfirmedData.orderId}</h4>
+              <p class="text-xs text-espressoLight mt-1">Thank you, <strong>${orderConfirmedData.name}</strong>! We are hand-packing your fresh Koon batch.</p>
+            </div>
+
+            <div class="bg-parchment rounded-2xl p-4 text-left text-xs space-y-2 border border-clayDark">
+              <div class="flex justify-between">
+                <span class="text-espressoLight">Fulfillment Slot:</span>
+                <span class="font-bold text-espresso">${orderConfirmedData.slot}</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-espressoLight">Contact:</span>
+                <span class="font-bold text-espresso">${orderConfirmedData.phone}</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-espressoLight">Address / Pickup:</span>
+                <span class="font-bold text-espresso text-right max-w-[180px]">${orderConfirmedData.address}</span>
+              </div>
+              <div class="pt-2 border-t border-clayDark flex justify-between text-sm">
+                <span class="font-bold text-espresso">Total Paid / COD:</span>
+                <span class="font-editorial font-bold text-capBrown">₹${orderConfirmedData.total}</span>
+              </div>
+            </div>
+          </div>
+        `;
+        footer.innerHTML = `
+          <button onclick="resetAfterOrder()" class="w-full bg-espresso hover:bg-capBrown text-warmWhite font-semibold py-3.5 rounded-full text-sm transition-colors cursor-pointer">
+            Continue Exploring The Koon House
+          </button>
+        `;
+        return;
+      }
+
+      // Empty Cart View
+      if (cart.length === 0) {
+        body.innerHTML = `
+          <div class="text-center py-16 space-y-4">
+            <div class="w-16 h-16 rounded-full bg-clay mx-auto flex items-center justify-center text-capBrown">
+              <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+              </svg>
+            </div>
+            <h4 class="font-editorial font-bold text-xl text-espresso">Your Harvest Basket is Empty</h4>
+            <p class="text-sm text-espressoLight max-w-xs mx-auto">Add freshly picked Oyster, Milky Koon, Lion’s Mane, or a home grow kit to reserve today’s batch.</p>
+          </div>
+        `;
+        footer.innerHTML = `
+          <button onclick="toggleCartDrawer(false)" class="w-full bg-capBrown hover:bg-espresso text-warmWhite font-semibold py-3.5 rounded-full text-sm transition-colors cursor-pointer">
+            Browse Today’s Harvest
+          </button>
+        `;
+        return;
+      }
+
+      // Active Cart Items + Quick Delivery Checkout Form
+      let subtotal = 0;
+      const itemsHtml = cart.map(item => {
+        const product = PRODUCTS.find(p => p.id === item.productId);
+        const unitPrice = getItemPrice(product, item.weight);
+        const lineTotal = unitPrice * item.qty;
+        subtotal += lineTotal;
+
+        return `
+          <div class="bg-warmWhite rounded-2xl p-4 border border-clayDark flex items-center justify-between gap-3">
+            <div>
+              <h4 class="font-editorial font-bold text-base text-espresso">${product.name}</h4>
+              <p class="text-xs text-capBrown font-medium">${item.weight} • ₹${unitPrice} each</p>
+            </div>
+            <div class="flex items-center gap-3">
+              <div class="inline-flex items-center bg-clay rounded-full p-0.5 border border-clayDark">
+                <button onclick="updateCartItem('${item.productId}', '${item.weight}', -1)" class="w-7 h-7 rounded-full hover:bg-clayDark font-bold text-sm cursor-pointer">−</button>
+                <span class="px-2.5 text-xs font-bold">${item.qty}</span>
+                <button onclick="updateCartItem('${item.productId}', '${item.weight}', 1)" class="w-7 h-7 rounded-full hover:bg-clayDark font-bold text-sm cursor-pointer">+</button>
+              </div>
+              <span class="font-bold text-sm text-espresso w-14 text-right">₹${lineTotal}</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const deliveryFee = subtotal >= 350 ? 0 : 35;
+      const grandTotal = subtotal + deliveryFee;
+
+      body.innerHTML = `
+        <div class="space-y-3">
+          ${itemsHtml}
+        </div>
+
+        <!-- Delivery / Pickup Form -->
+        <form id="checkout-form" onsubmit="placeMockOrder(event, ${grandTotal})" class="bg-warmWhite rounded-2xl p-4 border border-clayDark space-y-3">
+          <h4 class="font-editorial font-bold text-base text-espresso">Harvest Drop or Farm Pickup</h4>
+          
+          <div>
+            <label class="block text-xs font-semibold text-espressoLight mb-1">Choose Slot</label>
+            <select id="order-slot" class="w-full px-3.5 py-2.5 rounded-xl bg-parchment border border-clayDark text-xs sm:text-sm font-medium text-espresso focus:outline-none focus:border-capBrown">
+              <option value="Morning Harvest Drop (8:00 AM – 11:00 AM)">Morning Harvest Drop (8:00 AM – 11:00 AM)</option>
+              <option value="Evening Harvest Drop (4:30 PM – 7:30 PM)">Evening Harvest Drop (4:30 PM – 7:30 PM)</option>
+              <option value="Farm Gate Pickup (The Koon House)">Farm Gate Pickup (The Koon House)</option>
+            </select>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <input id="order-name" type="text" required placeholder="Your Name" class="w-full px-3.5 py-2.5 rounded-xl bg-parchment border border-clayDark text-xs sm:text-sm focus:outline-none focus:border-capBrown" />
+            <input id="order-phone" type="tel" required placeholder="Phone / WhatsApp" class="w-full px-3.5 py-2.5 rounded-xl bg-parchment border border-clayDark text-xs sm:text-sm focus:outline-none focus:border-capBrown" />
+          </div>
+
+          <input id="order-address" type="text" required placeholder="Delivery Address or Landmark" class="w-full px-3.5 py-2.5 rounded-xl bg-parchment border border-clayDark text-xs sm:text-sm focus:outline-none focus:border-capBrown" />
+        </form>
+      `;
+
+      footer.innerHTML = `
+        <div class="space-y-1.5 text-xs">
+          <div class="flex justify-between text-espressoLight">
+            <span>Harvest Subtotal</span>
+            <span class="font-semibold text-espresso">₹${subtotal}</span>
+          </div>
+          <div class="flex justify-between text-espressoLight">
+            <span>Kraft Eco-Delivery ${subtotal >= 350 ? '(Free above ₹350!)' : ''}</span>
+            <span class="font-semibold text-sage">${deliveryFee === 0 ? 'FREE' : '₹' + deliveryFee}</span>
+          </div>
+          <div class="flex justify-between text-base font-bold text-espresso pt-1.5 border-t border-clayDark">
+            <span>Total Payable (COD / UPI on Drop)</span>
+            <span class="font-editorial text-lg text-capBrown">₹${grandTotal}</span>
+          </div>
+        </div>
+        <button type="submit" form="checkout-form" class="w-full bg-espresso hover:bg-capBrown text-warmWhite font-semibold py-3.5 rounded-full text-sm shadow-warm transition-all active:scale-98 cursor-pointer">
+          Confirm Fresh Harvest Order • ₹${grandTotal}
+        </button>
+      `;
+    }
+
+    function placeMockOrder(event, total) {
+      event.preventDefault();
+      const name = document.getElementById('order-name').value.trim();
+      const phone = document.getElementById('order-phone').value.trim();
+      const address = document.getElementById('order-address').value.trim();
+      const slot = document.getElementById('order-slot').value;
+
+      orderConfirmedData = {
+        orderId: 'KH-' + Math.floor(1000 + Math.random() * 9000),
+        name,
+        phone,
+        address,
+        slot,
+        total
+      };
+
+      cart = [];
+      updateCartBadge();
+      renderProducts();
+      renderCartDrawer();
+    }
+
+    function resetAfterOrder() {
+      orderConfirmedData = null;
+      toggleCartDrawer(false);
+    }
+
+    // 4. CHEF & HOME COOK GUIDE DATA & INTERACTIVITY
+    const GUIDES = {
+      'pepper-roast': {
+        tag: 'Traditional Favorite • 15 Minutes',
+        title: 'Crispy Kerala Pepper Koon Roast',
+        summary: 'High-heat coconut oil searing locks in the meaty juices of Milky Mushroom (Palkoon) or Pearl Oyster while coating every ridge in aromatic black pepper and curry leaves.',
+        ingredients: [
+          '250g Fresh Milky Mushroom (cubed) or Pearl Oyster (torn into strips)',
+          '2 tbsp Cold-Pressed Coconut Oil & 1 sprig fresh Curry Leaves',
+          '1 tbsp Crushed Tellicherry Black Pepper & ½ tsp Fennel Powder',
+          '8–10 Shallots (thinly sliced), 4 cloves Garlic, 1 tsp Ginger paste'
+        ],
+        steps: [
+          'Never soak fresh Koon in water—simply wipe with a damp cloth and tear or slice into bite-sized pieces.',
+          'Heat coconut oil in a heavy cast-iron skillet until shimmering. Spread mushrooms in a single layer and sear undisturbed for 3 minutes until golden brown.',
+          'Toss in sliced shallots, ginger, garlic, and curry leaves. Sauté until caramelized, then finish with freshly crushed black pepper and sea salt.'
+        ]
+      },
+      'garlic-butter': {
+        tag: 'Gourmet Skillet • 10 Minutes',
+        title: 'Golden Garlic-Herb Oyster & Lion’s Mane Sear',
+        summary: 'Treat Lion’s Mane or Pink Flamingo Oyster like a prime steak—press gently in a dry pan first to release moisture, then baste with cultured butter and thyme.',
+        ingredients: [
+          '250g Fresh Lion’s Mane (thick steaks) or Pink Flamingo Oyster',
+          '2 tbsp Salted Cultured Butter + 1 tsp Olive Oil',
+          '3 cloves Garlic (smashed) & fresh Thyme or Rosemary sprigs',
+          'Flaky sea salt & a squeeze of fresh lemon juice'
+        ],
+        steps: [
+          'Place mushroom clusters in a warm, dry pan over medium-high heat and press lightly with a spatula for 2 minutes to evaporate natural moisture.',
+          'Add olive oil and sear until deeply browned on both sides.',
+          'Lower heat, drop in butter, smashed garlic, and herbs, and spoon the foaming brown butter over the mushrooms for 60 seconds. Finish with lemon.'
+        ]
+      },
+      'storage-care': {
+        tag: 'Farm Freshness Tips • Up to 7 Days',
+        title: 'How to Store & Clean Fresh Koon Properly',
+        summary: 'Mushrooms breathe! Storing them properly keeps your harvest dry, aromatic, and crisp for an entire week.',
+        ingredients: [
+          'Keep inside our breathable Kraft Paper Bag (never seal in airtight plastic)',
+          'Store on the main middle shelf of your refrigerator (4°C – 6°C)',
+          'Clean right before cooking—not before refrigerating',
+          'Save tough stem bases for rich homemade umami vegetable broth'
+        ],
+        steps: [
+          'Leave your Koon in the kraft paper bag we deliver them in—the paper absorbs excess humidity while preventing the caps from drying out.',
+          'Before cooking, brush off any stray substrate specks with a soft pastry brush or damp kitchen towel rather than washing under running water.',
+          'If you see delicate white velvety fuzz on the stems, that’s healthy mycelium—completely edible and a sign of peak farm freshness!'
+        ]
+      }
+    };
+
+    function selectGuide(key) {
+      const guide = GUIDES[key];
+      if (!guide) return;
+
+      // Update active tab styling
+      document.querySelectorAll('.guide-tab').forEach(btn => {
+        if (btn.id === `guide-btn-${key}`) {
+          btn.className = 'guide-tab w-full text-left p-4 rounded-2xl bg-capBrown text-warmWhite border border-woodAmber transition-all flex items-center justify-between cursor-pointer';
+        } else {
+          btn.className = 'guide-tab w-full text-left p-4 rounded-2xl bg-espressoLight/60 hover:bg-espressoLight text-clay border border-espressoLight transition-all flex items-center justify-between cursor-pointer';
+        }
+      });
+
+      const card = document.getElementById('guide-content-card');
+      card.innerHTML = `
+        <span class="inline-block px-3 py-1 rounded-full bg-sageLight text-sage text-xs font-bold mb-3">
+          ${guide.tag}
+        </span>
+        <h3 class="font-editorial font-bold text-2xl sm:text-3xl text-espresso">${guide.title}</h3>
+        <p class="text-sm text-espressoLight mt-2 leading-relaxed">${guide.summary}</p>
+
+        <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-6 pt-5 border-t border-clayDark">
+          <div class="bg-parchment rounded-2xl p-4 border border-clayDark/70">
+            <h4 class="font-editorial font-bold text-base text-capBrown mb-2.5">What You’ll Need</h4>
+            <ul class="space-y-2 text-xs sm:text-sm text-espresso">
+              ${guide.ingredients.map(i => `
+                <li class="flex items-start gap-2">
+                  <span class="w-1.5 h-1.5 rounded-full bg-capBrown mt-1.5 shrink-0"></span>
+                  <span>${i}</span>
+                </li>
+              `).join('')}
+            </ul>
+          </div>
+
+          <div class="space-y-3">
+            <h4 class="font-editorial font-bold text-base text-espresso">Farm Kitchen Method</h4>
+            <ol class="space-y-2.5 text-xs sm:text-sm text-espressoLight">
+              ${guide.steps.map((s, idx) => `
+                <li class="flex items-start gap-2.5">
+                  <span class="w-5 h-5 rounded-full bg-espresso text-warmWhite text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">${idx + 1}</span>
+                  <span>${s}</span>
+                </li>
+              `).join('')}
+            </ol>
+          </div>
+        </div>
+      `;
+    }
+
+    // 5. UTILITY INTERACTIONS (Mobile Menu, Forms, Toast)
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      menu.classList.toggle('hidden');
+    }
+
+    function handleWholesaleSubmit(e) {
+      e.preventDefault();
+      e.target.reset();
+      const fb = document.getElementById('wholesale-feedback');
+      fb.classList.remove('hidden');
+      showToast('Wholesale inquiry received!');
+    }
+
+    function handleNewsletterSubmit(e) {
+      e.preventDefault();
+      e.target.reset();
+      const fb = document.getElementById('newsletter-feedback');
+      fb.classList.remove('hidden');
+      showToast('Subscribed to Morning Harvest Alerts');
+    }
+
+    let toastTimeout;
+    function showToast(msg) {
+      const toast = document.getElementById('toast-notification');
+      const text = document.getElementById('toast-message');
+      text.textContent = msg;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 2600);
+    }
+
+    // Initial Render on Page Load
+    document.addEventListener('DOMContentLoaded', () => {
+      renderProducts();
+      updateCartBadge();
+      selectGuide('pepper-roast');
+    });
+  </script>
+</body>
+</html>
