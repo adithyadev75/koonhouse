@@ -2,7 +2,13 @@
 
 The original logo is `koonhouse.jpg` supplied in the project. The five illustrative photographs were made with the built-in image generation tool, then encoded as WebP for the storefront. These are placeholders for the owner's photos. The hero also has a mobile version in `public/images/hero-small.webp`.
 
-## Generation prompts
+## White mushroom edit
+
+The built-in image generation tool applied the following prompt separately to the original hero, fresh product and About Us photos. Both hero sizes use the same edited photo.
+
+> Use case: precise-object-edit. Image 1 is the edit target. Change only the color of all oyster mushrooms in this photo to natural, bright neutral white, including the caps, gills and stems. Remove their tan, golden and beige tint. Keep the fine gill detail, soft realistic shadows and texture. Preserve the original framing, aspect ratio, shapes, lighting and all surrounding objects and colors. No added text or graphics.
+
+## Original generation prompts
 
 ### public/images/hero.webp
 
