@@ -23,7 +23,7 @@ export default function Settings() {
       return
     }
     update(data => ({ ...data, business: {
-      ...data.business, whatsapp, productPhones, instagram,
+      ...data.business, whatsapp: whatsapp || null, productPhones, instagram,
       shelfLife: value('shelfLife') ? Number(value('shelfLife')) : '',
       hours: value('hours'), location: value('location'), delivery: value('delivery'), storage: value('storage'),
     } }))
@@ -36,7 +36,7 @@ export default function Settings() {
       <h3>WhatsApp enquiries</h3>
       <p>Include the country code and digits only. A blank product number uses the main number. Without a number, customers can copy the message and contact you on Instagram.</p>
       <div className="admin-fields">
-        <Field label="Main WhatsApp number" type="tel" name="whatsapp" defaultValue={business.whatsapp}/>
+        <Field label="Main WhatsApp number" type="tel" name="whatsapp" defaultValue={business.whatsapp ?? ''}/>
         {products.map(({ id, name }) =>
           <Field key={id} label={name} type="tel" name={id} placeholder="Use main number" defaultValue={business.productPhones[id]}/>)}
       </div>

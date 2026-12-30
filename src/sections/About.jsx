@@ -8,12 +8,12 @@ const steps = [[Sprout, 'Growing'], [HandPlatter, 'Harvesting'], [Package, 'Pack
 export default function About() {
   return <section id="about" className="about">
     <Reveal className="wrap about-inner">
-      <img src="/images/about.webp" alt="A grower gathering a cluster of mushrooms" width="1080" height="810" loading="lazy"/>
+      <img src="/images/about.webp" alt="A grower gathering a cluster of oyster mushrooms" width="1080" height="810" loading="lazy"/>
       <div>
         <p className="eyebrow"><Sprig/>About us</p>
         <h2>Inside The Koon House</h2>
-        <p>We’re a small business growing mushrooms for home kitchens and local buyers. Every day, we pick the mushrooms that are ready and check each batch before packing.</p>
-        <p>We also help fellow growers find a packaging tool and bags for their own harvests.</p>
+        <p>We’re a small business growing oyster mushrooms for home kitchens and local buyers. Every day, we pick the mushrooms that are ready and check each batch before packing.</p>
+        <p>We also help fellow growers find a wrapping machine and bags for their own harvests.</p>
         <ol className="process">
           {steps.map(([Icon, label], i) => <li key={label}>
             <Icon size={26} strokeWidth={1.6} aria-hidden="true"/>

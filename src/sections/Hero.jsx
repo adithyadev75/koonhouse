@@ -22,9 +22,9 @@ function HarvestNote() {
           <span>Expires {formatDate(batch.expiry)}</span>
         </div>
       </> : <>
-        <p className="harvest-date">Fresh Mushrooms</p>
+        <p className="harvest-date">{fresh.name}</p>
         {fresh.enabled ? <button className="harvest-link" onClick={() => open(
-          'Hello The Koon House! When will your next harvest of fresh mushrooms be available?', fresh.id
+          `Hello The Koon House! When will your next harvest be available?\n\nProduct: ${fresh.name}`, fresh.id
         )}>Ask about the next harvest <ArrowRight size={15}/></button>
           : <p className="harvest-detail">Currently unavailable</p>}
       </>}
@@ -39,7 +39,7 @@ export default function Hero() {
     <motion.picture className="hero-image" initial={reduce ? false : { opacity: 0.4 }}
       animate={{ opacity: 1 }} transition={{ duration: 0.65 }}>
       <source media="(max-width: 800px)" srcSet="/images/hero-small.webp" />
-      <img width="1536" height="1024" fetchPriority="high" alt="Fresh mushrooms in a wooden bowl with thyme" src="/images/hero.webp" />
+      <img width="1536" height="1024" fetchPriority="high" alt="Oyster mushrooms in a wooden bowl with thyme" src="/images/hero.webp" />
     </motion.picture>
     <div className="wrap hero-inner">
       <motion.div className="hero-copy" initial={reduce ? false : { opacity: 0, y: 12 }}
@@ -50,7 +50,7 @@ export default function Hero() {
             <path d="M2 12Q82 -5 205 3Q282 12 199 8Q114 3 9 14Z" fill="currentColor"/>
           </svg></em>
         </h1>
-        <p className="hero-description">We grow and harvest fresh mushrooms daily, with packing essentials for fellow growers.</p>
+        <p className="hero-description">We grow and harvest oyster mushrooms daily, with packing essentials for fellow growers.</p>
         <div className="hero-actions">
           <a href="#products" className="button">Explore Products <ArrowRight size={19}/></a>
           <ChatButton className="outline-button"/>

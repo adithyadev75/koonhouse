@@ -70,7 +70,14 @@ test('later harvests preserve older dates and count same-day stock', () => {
   assert.equal(result.active[0].id, second.id)
   assert.equal(result.expiring, 1)
   assert.equal(result.active[1].expiry, batch.expiry)
-  assert.equal(offerFor(fresh, result.active).batch.id, batch.id)
+  const smallest = offerFor(fresh, result.active)
+  assert.equal(smallest.weight, 50)
+  assert.equal(smallest.batch.id, second.id)
+  assert.equal(smallest.maximum, 2)
+  const hundred = offerFor(fresh, result.active, { weight: 100 })
+  assert.equal(hundred.batch.id, second.id)
+  assert.equal(hundred.maximum, 1)
+  assert.equal(offerFor(fresh, result.active, { weight: 200 }).batch.id, batch.id)
 })
 
 test('fallback is the latest eligible batch, with enough weight for one selected pack', () => {

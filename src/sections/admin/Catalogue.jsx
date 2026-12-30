@@ -49,7 +49,7 @@ function Editor({ product }) {
       <div className="admin-fields">
         <Field label={fresh ? 'Product name / variety' : 'Product name'} name="name" required maxLength={100} defaultValue={product.name}/>
         <Field label={'Price in INR per ' + units[product.id]} type="number" name="price" min="0" step=".01"
-          defaultValue={product.price} placeholder="Price on request"/>
+          defaultValue={product.price}/>
         <Field label="Description" name="description" multiline required maxLength={500} defaultValue={product.description}/>
         <Field label="Image path or URL" name="image" defaultValue={product.image}
           help="Use a public image URL or a path such as /images/fresh.webp."/>
@@ -59,7 +59,7 @@ function Editor({ product }) {
           <p>Available weight is {kg(harvest.stock)}. <a href="#harvest">Manage stock by batch</a>.</p>
         </> : <>
           <Field label={bags ? 'Stock (packs)' : 'Stock (units)'} name="stock" {...numeric} min={0} max={99999999} required={false}
-            defaultValue={product.stock ?? ''} placeholder="By enquiry" help="Leave blank for enquiries or enter zero when sold out."/>
+            defaultValue={product.stock ?? ''} placeholder="Available" help="Leave blank to show Available and confirm stock by message. Enter zero when sold out."/>
           <Field label="Specifications" name="specs" multiline maxLength={500} defaultValue={product.specs}/>
         </>}
         {bags && <>
@@ -80,7 +80,7 @@ export default function Catalogue() {
   const { products } = useShop()
   return <section id="catalogue">
     <h2>Product management</h2>
-    <p>Set pack options and stock for each product. Leave prices blank to offer pricing on request.</p>
+    <p>Set pack options and stock for each product. Leave a price blank to hide it on the storefront.</p>
     {products.map(product => <Editor key={product.id} product={product}/>)}
   </section>
 }

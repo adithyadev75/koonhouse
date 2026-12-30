@@ -42,7 +42,7 @@ function ProductCard({ product }) {
   const enquiryOnly = product.enabled && (fresh ? batches.length === 0 : product.stock === null)
   const available = maximum > 0
   const selectable = available || enquiryOnly
-  const status = !product.enabled ? 'Unavailable' : enquiryOnly ? 'By enquiry'
+  const status = !product.enabled ? 'Unavailable' : enquiryOnly ? 'Available'
     : !available ? 'Sold Out' : batch?.status ?? 'In stock'
   const action = enquiryOnly ? (fresh ? 'Ask about the harvest' : 'Check availability')
     : !available ? 'Currently unavailable'
@@ -67,8 +67,8 @@ function ProductCard({ product }) {
     <ProductPhoto key={product.image} product={product}/>
     <div className="product-body">
       <div className="flex items-center justify-between gap-2 text-xs">
-        <span className={'stock-dot' + (available ? '' : ' unavailable')}>{status}</span>
-        <span className="font-semibold">{total === null ? 'Price on request' : rupees(total) + ' total'}</span>
+        <span className={'stock-dot' + (selectable ? '' : ' unavailable')}>{status}</span>
+        {total !== null && <span className="font-semibold">{rupees(total)} total</span>}
       </div>
       <h3>{product.name}</h3>
       <p className="product-desc">{product.description}</p>
@@ -93,7 +93,7 @@ function ProductCard({ product }) {
           <Option label="Bags per pack" disabled={!selectable} value={offer.pack} options={product.packs}
             onChange={pack => choose({ pack: Number(pack) })}/>
         </>}
-        {!fresh && !bags && <p className="text-sm">{enquiryOnly ? 'Ask us about current stock.' : available ? product.stock + (product.stock === 1 ? ' tool' : ' tools') + ' in stock' : 'Currently unavailable'}</p>}
+        {!fresh && !bags && <p className="text-sm">{enquiryOnly ? 'Ask us about current stock.' : available ? product.stock + (product.stock === 1 ? ' machine' : ' machines') + ' in stock' : 'Currently unavailable'}</p>}
       </div>
       <div className="quantity-row">
         <span>Quantity{bags ? ' (packs)' : ''}</span>

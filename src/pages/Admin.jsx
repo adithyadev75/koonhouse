@@ -30,8 +30,8 @@ function Overview() {
       {stats.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
     </dl>
     <ul className="mt-4 flex flex-wrap gap-x-8 gap-y-3 text-sm">
-      {products.slice(1).map(p => <li key={p.id} className={'stock-dot' + (!p.enabled || !p.stock ? ' unavailable' : '')}>
-        {p.name} · {!p.enabled ? 'Disabled' : p.stock === null ? 'By enquiry' : p.stock ? p.stock + (p.id === 'tool' ? ' units' : ' packs') : 'Sold Out'}
+      {products.slice(1).map(p => <li key={p.id} className={'stock-dot' + (!p.enabled || p.stock === 0 ? ' unavailable' : '')}>
+        {p.name} · {!p.enabled ? 'Disabled' : p.stock === null ? 'Available' : p.stock ? p.stock + (p.id === 'tool' ? ' units' : ' packs') : 'Sold Out'}
       </li>)}
     </ul>
   </section>

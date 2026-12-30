@@ -8,13 +8,13 @@ const Admin = localDashboard ? lazy(() => import('./pages/Admin')) : null
 
 export default function App() {
   const { pathname } = useLocation()
-  const { volatile } = useShop()
+  const { volatile, business } = useShop()
   useEffect(() => {
     document.title = Admin && pathname.startsWith('/admin')
       ? 'Local dashboard | The Koon House'
-      : 'The Koon House | Homegrown Premium Mushroom'
+      : `${business.name} | ${business.tagline}`
     if (!window.location.hash) window.scrollTo({ top: 0, behavior: 'instant' })
-  }, [pathname])
+  }, [pathname, business.name, business.tagline])
 
   return <>
     {volatile && pathname === '/admin' && <p className="bg-amber-100 p-3 text-center text-sm" role="alert">

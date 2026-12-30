@@ -1,6 +1,6 @@
 # The Koon House
 
-A React and Vite storefront for fresh mushrooms, one packaging tool and packing bags. Customers can ask about availability, choose quantities and make enquiries. Payment, delivery and final order confirmation happen directly with the business.
+A React and Vite storefront for oyster mushrooms, a wrapping machine and packing bags. Customers can ask about availability, choose quantities and make enquiries. Payment, delivery and final order confirmation happen directly with the business.
 
 ## Run locally
 
@@ -23,17 +23,17 @@ The local dashboard is available on `localhost`, `127.0.0.1` and IPv6 loopback. 
 
 For a public build, configure the following before running `npm run build`.
 
-- Set `VITE_WHATSAPP_NUMBER` in a local `.env.local` file or the build environment to the business number with country code, digits only. This is a public contact number. Never put secrets in a Vite client variable.
+- The storefront uses the public WhatsApp number in `src/data/business.js`. To override it, set `VITE_WHATSAPP_NUMBER` in `.env.local` or the build environment with the country code and digits only. Set it to an empty string to disable the default number. Never put secrets in a Vite client variable.
 - Edit `src/data/business.js` to set product-specific WhatsApp numbers, Instagram, location, hours, validated storage instructions or delivery information.
-- Edit `src/data/products.js` for confirmed names, prices, stock, preferences and specifications. Use the first product name for the single mushroom variety. Leave price blank for pricing on request.
+- Edit `src/data/products.js` for confirmed names, prices, stock, preferences and specifications. Use the first product name for the single mushroom variety. Leave a price blank to hide it on the storefront.
 - `src/data/store.js` starts with an empty harvest list. Only add grower-confirmed records. Use `createBatch` from `src/utils/harvest.js` to create each record once, then store its resulting fields including its permanent ID and dates. Never generate a harvest relative to the visitor’s current date.
 
-Static updates require rebuilding and redeploying. The dashboard cannot publish changes to other devices. Live shared inventory requires an authenticated owner interface, server-side validation, a database and a stock check when accepting an order. Until then, keep unconfirmed stock available by enquiry.
+Static updates require rebuilding and redeploying. The dashboard cannot publish changes to other devices. Live shared inventory requires an authenticated owner interface, server-side validation, a database and a stock check when accepting an order. Enabled products without a recorded harvest or stock count show **Available**. Confirm stock with the customer before accepting an order.
 
 ## Local dashboard
 
 1. Open **Business settings** at `/admin#settings`. Enter the main number and optional product overrides. Leave the default shelf life blank until the owner has validated it for the product and storage conditions.
-2. In **Product management**, expand a product, enter verified details and save it. For tools and bags, blank stock means customers can ask about availability. Zero means sold out. Disabling a product keeps its card visible and prevents product orders.
+2. In **Product management**, expand a product, enter verified details and save it. For machines and bags, blank stock means customers can ask about availability. Zero means sold out. Disabling a product keeps its card visible and prevents product orders.
 3. Under **Harvest management**, select the actual harvest date, enter kilograms and a positive whole number of days, check the expiry preview and record the harvest. Changing the default shelf life affects future entries only.
 4. Update remaining stock manually as orders are accepted. **Mark sold out** sets it to zero. The original harvested weight is preserved. Before expiry, the actual remaining weight can be restored.
 
@@ -41,8 +41,8 @@ Static updates require rebuilding and redeploying. The dashboard cannot publish 
 
 | Product | Selection | Inventory | Optional price in INR |
 | --- | --- | --- | --- |
-| Fresh Mushrooms | Preferred pack weight | Remaining kg per batch, gram precision | Per kg × weight in kg × quantity |
-| Mushroom Packaging Tool | Number of tools | Units | Per tool × quantity |
+| Oyster Mushroom | Preferred pack weight | Remaining kg per batch, gram precision | Per kg × weight in kg × quantity |
+| Wrapping Machine | Number of machines | Units | Per machine × quantity |
 | Mushroom Packing Bags | Bag size, bags per pack and number of packs | Packs shared across options | Per bag × bags per pack × quantity |
 
 Pack options are customer preferences until confirmed by the owner. Enter gram weights, bag sizes and pack counts as comma-separated lists. For prices and stock that vary by size, add per-option inventory before taking orders.
@@ -70,6 +70,6 @@ Changes sync across tabs on the same origin. Concurrent writes can overwrite one
 
 The provided `koonhouse.jpg` supplies the brand emblem. The favicon and floating mascot use `public/mascot.svg`. The supplied reference HTML remains separate from the storefront.
 
-The five current photos are AI-generated illustrations. The closed box avoids implying a particular tool model. See [photography prompts and paths](docs/photography.md). Use real business photos when available, update alt text and keep both hero sizes in `public/images/`.
+The five current photos are AI-generated illustrations. The closed box avoids implying a particular machine model. See [photography prompts and paths](docs/photography.md). Use real business photos when available, update alt text and keep both hero sizes in `public/images/`.
 
 Serve the built `dist/` directory over HTTPS with a fallback to `index.html`. Do not serve the project root. Set absolute Open Graph URLs when the public domain is known. Confirm the business contact, products, harvest policy and image accuracy before publishing.

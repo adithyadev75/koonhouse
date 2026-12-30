@@ -6,6 +6,7 @@ export const localDashboard = typeof window !== 'undefined' &&
 
 export const storageKey = 'koon-house:store:v2'
 const previousKey = 'koon-house:store:v1'
+const previousNames = { fresh: 'Fresh Mushrooms', tool: 'Mushroom Packaging Tool' }
 
 export function saveShop(data) {
   try {
@@ -35,13 +36,45 @@ export function migrateShop(previous) {
 }
 
 export function readShop() {
-  let data = initialData()
+  const defaults = initialData()
+  let data = defaults
   if (!localDashboard) return { data, volatile: false }
   try {
     const saved = JSON.parse(window.localStorage.getItem(storageKey))
-    if (validShop(saved)) return { data: saved, volatile: false }
-    const previous = JSON.parse(window.localStorage.getItem(previousKey))
-    if (validShop(previous)) data = migrateShop(previous)
+    if (validShop(saved)) {
+      data = saved
+    } else {
+      const previous = JSON.parse(window.localStorage.getItem(previousKey))
+      if (validShop(previous)) data = migrateShop(previous)
+    }
+    // Update only previous defaults, preserving owner-entered names and settings.
+    let needsSave = data !== saved
+    // Upgrade the original pack list once so later dashboard edits still take precedence.
+    if (data.catalogueVersion == null) {
+      const fresh = data.products[0]
+      if (fresh.weights?.join(',') === '200,250,500,1000') {
+        fresh.weights = defaults.products[0].weights
+      }
+      data.catalogueVersion = defaults.catalogueVersion
+      needsSave = true
+    }
+    for (const [index, product] of defaults.products.entries()) {
+      const item = data.products[index]
+      if (previousNames[product.id] && item.name === previousNames[product.id]) {
+        item.name = product.name
+        needsSave = true
+      }
+    }
+    if (data.business.tagline === 'Homegrown Premium Mushroom') {
+      data.business.tagline = defaults.business.tagline
+      needsSave = true
+    }
+    // Older shops stored an empty string. Clearing the number in Settings now saves null.
+    if (data.business.whatsapp === '' && defaults.business.whatsapp) {
+      data.business.whatsapp = defaults.business.whatsapp
+      needsSave = true
+    }
+    if (!needsSave) return { data, volatile: false }
   } catch {
     // Some browsers restrict access to storage, even for reads.
   }
